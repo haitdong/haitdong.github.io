@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101112">
+  <title>Hai Dong, PhD | Senior Process Engineer at Intel</title>
+  <meta name="description" content="Hai Dong is a Senior Process Engineer at Intel in Santa Clara. Explore his photomask inspection work supporting Intel 18A and Intel 14A, manufacturing results, and chemistry publications.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="brand" href="#main"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="6" fill="none" stroke="currentColor"/><path d="M8 28V12m0 8h8m0-8v16m5-16h4q7 0 7 8t-7 8h-4Z" fill="none" stroke="currentColor" stroke-width="2.3"/></svg>Hai Dong<span>, PhD</span></a>
+  <nav aria-label="Main"><a href="#experience">Intel work</a><a href="#mscs">MSCS</a><a href="#research">Research</a><a href="publications.html">Papers</a><a href="#projects">Software</a><a class="contact" href="mailto:haitdong@gmail.com">Contact</a></nav>
+</div></header>
+<main id="main">
+  <section class="hero" aria-label="Biography"><div class="hero-inner">
+    <div class="intro">
+      <div class="eyebrow"><i></i>Santa Clara, California</div>
+      <div class="identity"><a class="portrait" href="https://haitdong.people.caltech.edu/" aria-label="Hai Dong’s Caltech profile"><img src="media/hai-dong-caltech.jpg" width="714" height="714" alt="Hai Dong"></a><h1>Hai Dong<span>PhD in Chemistry</span></h1></div>
+      <p class="lead">Senior Process Engineer at Intel</p>
+      <p class="bio">I qualify and troubleshoot optical tools that inspect blank and patterned photomasks. My inspection work helped Intel produce and ship masks for <strong>Intel 18A</strong> and <strong>Intel 14A</strong>. I also helped supply photomasks for Intel’s work on <strong>High NA EUV</strong> lithography.</p>
+      <div class="actions"><a class="button light" href="#experience">My work at Intel</a><a class="resume" href="Hai-Dong-Resume.pdf" download>Download résumé <span class="filetype">PDF</span></a></div>
+    </div>
+    <figure><div class="view"><video muted loop playsinline preload="none" poster="media/scan.jpg" aria-label="A band of light sweeps across a transparent, patterned test reticle. Alignment marks sit near the corners."><source src="media/scan.mp4" type="video/mp4"></video><div class="corners" aria-hidden="true"></div></div><figcaption><span>Transmissive test reticle · conceptual optical scan</span><button id="motion" type="button" hidden>Play animation</button></figcaption></figure>
+  </div></section>
+
+  <section class="section engineering" id="experience" aria-labelledby="intel-heading">
+    <div class="heading"><div class="eyebrow ink"><i></i>Intel Corporation · April 2022–present</div><h2 id="intel-heading">Photomask inspection at Intel</h2>
+      <p class="section-lede">A photomask carries the pattern that lithography prints on a wafer. When an inspection result changes, I need to know whether the mask has a defect or the tool has a problem. That distinction guides how I qualify equipment and respond on the production floor.</p>
+    </div>
+    <dl class="results" aria-label="Results from my Intel work">
+      <div><dt><strong>7</strong></dt><dd>Optical inspection tools I qualified for production</dd></div>
+      <div><dt><strong>35<span>%</span></strong></dt><dd>Higher manufacturing throughput after hardware and process improvements</dd></div>
+      <div><dt><strong>5 <span>days</span></strong></dt><dd>Less downtime per quarter across a fleet of 20 inspection tools</dd></div>
+      <div><dt><strong>$1<span>M</span></strong></dt><dd>Total cost savings from integrating hardware and software changes during deployment</dd></div>
+    </dl>
+    <div class="split intel-body">
+      <aside class="aside">
+        <h3>Inspection, Repair &amp; Metrology</h3>
+        <p>I work across the mask flow: blank preparation, resist coating, pattern writing, development, etching, cleaning, and rework. That experience helps me trace an inspection issue back to the step that needs attention.</p>
+        <details class="node-note"><summary>About Intel’s process names</summary><div><p><a href="https://www.intel.com/content/www/us/en/foundry/process/18a.html">Intel 18A</a> and <a href="https://www.intel.com/content/www/us/en/foundry/process.html">Intel 14A</a> are process nodes. <a href="https://www.intel.com/content/www/us/en/newsroom/news/intel-foundry-opens-new-frontier-chipmaking.html">High NA EUV</a> is high numerical aperture extreme ultraviolet lithography, a way of printing finer features on a wafer.</p><p>The animation shows a transmissive test mask. <a href="https://doi.org/10.1515/aot-2017-0019">EUV masks reflect light</a> to project their pattern.</p></div></details>
+      </aside>
+      <div class="stories">
+        <article><h3>Qualifying an inspection tool</h3><p>I investigated loader faults and particle contamination during qualification. Repeated plate cycling helped me test handling, while the inspection monitor’s capture rate gave me a way to check laser stability. I worked with equipment vendors and manufacturing teams to resolve issues before deployment.</p></article>
+        <article><h3>Classifying defects and tracking yield</h3><p>I developed automated defect classification for mask blank inspection. I track first-pass success and product yield, and use scanning and transmission electron microscopy (SEM and TEM) to examine defects on photomasks and wafers.</p></article>
+        <article><h3>Keeping masks moving through production</h3><p>I queried production data with SQL and designed experiments to find what slowed inspection and test ways to improve throughput. I also support a 24/7 on-call rotation and have documented process integration and development work in 71 internal technical papers.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="learning-band" id="mscs" aria-labelledby="mscs-heading"><div class="section learning-layout">
+    <div class="learning-copy">
+      <div class="eyebrow ink"><i></i>Georgia Institute of Technology · In progress</div>
+      <h2 id="mscs-heading">MS in Computer Science</h2>
+      <p class="specialization"><a href="https://omscs.gatech.edu/specialization-machine-learning">Machine Learning specialization</a></p>
+      <p>At Intel, I developed automated defect classification for blank photomask inspection. I also track first-pass success and product yield. That experience shapes what I want to learn: how to test whether a classifier trained on one inspection tool still recognizes rare defects on another, and whether grouping similar defects can help explain a change in yield.</p>
+    </div>
+    <div class="coursework" aria-labelledby="coursework-heading"><h3 id="coursework-heading">Coursework</h3>
+      <dl>
+        <div><dt>Fall 2026</dt><dd><a href="https://omscs.gatech.edu/cs-7646-machine-learning-trading">CS 7646: Machine Learning for Trading</a><p>I used Python to explore financial data with regression and decision trees.</p></dd></div>
+        <div><dt>Spring 2027 · Planned</dt><dd><a href="https://omscs.gatech.edu/cs-7641-machine-learning">CS 7641: Machine Learning</a><p>I plan to study supervised and unsupervised learning, including how to classify labeled examples and find patterns in unlabeled data.</p></dd></div>
+      </dl>
+    </div>
+  </div></section>
+
+  <section class="research-band" id="research" aria-labelledby="research-heading"><div class="section">
+    <div class="heading"><div class="eyebrow ink"><i></i>Research &amp; education</div><h2 id="research-heading">How metals react with small molecules</h2>
+    <p class="section-lede">At Michigan, I used spectroscopy and calculations to study how iron complexes react with nitric oxide. At Caltech, I examined copper electrode surfaces and tested how copper and nickel catalysts could work together to convert carbon dioxide.</p></div>
+    <div class="research-feature"><div class="research-plate"><img loading="lazy" src="media/papers/06.webp" width="640" height="380" alt="Two iron atoms and two bridging nitrosyl nitrogens form a diamond."></div>
+      <div class="feature-text"><small>Selected first-author paper · 2019</small><h3>Two iron atoms, two nitric oxide bridges</h3>
+      <p>When we reduced an iron nitrosyl, two units joined. The crystal structure showed a diamond: each nitric oxide ligand bound to both iron atoms through its nitrogen. Spectroscopy helped us assign the electronic state of the iron centers.</p>
+      <a href="https://doi.org/10.1002/anie.201911968">Read the paper</a><a href="publications.html" class="all-papers">Explore all 17 illustrated papers</a><a href="publications.html#citations">View citation tracker</a></div></div>
+    <div class="research-notes">
+      <article><small>California Institute of Technology · 2021–2022</small><h3>Copper electrodes and CO₂ conversion</h3><p>As a postdoctoral researcher, I studied copper surfaces with SEM and TEM. I developed a tandem catalysis proof of concept with copper electrodes and nickel catalysts to convert carbon dioxide into products containing four or more carbon atoms.</p><a href="https://haitdong.people.caltech.edu/biography">Caltech research profile</a></article>
+      <article><small>University of Michigan · PhD in Chemistry, 2021</small><h3>How iron complexes reduce nitric oxide</h3><p>My doctoral research used synthetic complexes to model the iron sites of nitric oxide reductases. I combined spectroscopy with quantum chemical calculations to test possible routes from nitric oxide to nitrous oxide.</p><a href="https://doi.org/10.1021/jacs.8b08567">Read the diiron model study</a><p class="previous-degree">Earlier degree: BS in Chemistry · University of Cincinnati, 2016</p></article>
+    </div>
+  </div></section>
+
+  <section class="projects" id="projects" aria-labelledby="software-heading"><div class="section">
+    <div class="heading"><div class="eyebrow"><i></i>Independent work</div><h2 id="software-heading">Software projects</h2></div>
+    <div class="project-list">
+      <article><small>Pharmacy reference · Vietnamese</small><h3>Dược Hợp</h3><p>I built a reference tool for looking up drug interactions in Vietnamese, with a way for readers to suggest corrections for review.</p><a href="https://duoc-hop.haitdong.chatgpt.site/">Open Dược Hợp</a></article>
+      <article><small>Procurement reference · Vietnamese</small><h3>Đấu Thầu Việt</h3><p>I brought Vietnam’s bidding regulations into one interface so readers can look up procurement rules and ask questions about them.</p><a href="https://dau-thau-viet.haitdong.chatgpt.site/">Open Đấu Thầu Việt</a></article>
+      <article><small>Food discovery · Personal project</small><h3>MamMam (BiteQuest)</h3><p>Players enter their taste preferences and roll for a dish. I built the game to answer a familiar question: what should we eat?</p></article>
+      <article><small>Scientific computing · Concept</small><h3>Cloudlab</h3><p>I’m exploring a browser workspace for computational chemistry. The proposed workflow keeps molecular geometries, calculation settings, and results together so another chemist can repeat a calculation.</p></article>
+    </div>
+  </div></section>
+</main>
+<footer><div class="foot"><div><div class="eyebrow"><i></i>Contact</div><h2>Get in touch</h2><a class="mail" href="mailto:haitdong@gmail.com">haitdong@gmail.com</a></div><div class="flinks"><a href="https://www.linkedin.com/in/haitdong/">LinkedIn</a><a href="https://scholar.google.com/citations?user=Ezh7mXgAAAAJ&amp;hl=en">Google Scholar</a><a href="Hai-Dong-Resume.pdf" download>Download résumé (PDF)</a></div></div></footer>
+<script src="navigation.js"></script><script src="motion.js"></script></body></html>
