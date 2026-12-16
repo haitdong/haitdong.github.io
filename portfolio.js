@@ -43,6 +43,14 @@
     }));
   }
 
+  // Illustrative inspection counts only. No production records or internal connections.
+  const toolExamples = {
+    A: { runs: 50, passed: 47, detector: 2, product: 'X', affected: 2 },
+    B: { runs: 80, passed: 72, detector: 3, product: 'Y', affected: 6 },
+    C: { runs: 100, passed: 96, detector: 1, product: 'Z', affected: 3 },
+    D: { runs: 75, passed: 66, detector: 4, product: 'X', affected: 7 }
+  };
+
   for (const visual of all('.case .visual')) {
     const output = visual.querySelector('.outcome');
     bindButtons(visual.querySelector('.switch'), button => {
@@ -55,13 +63,17 @@
         output.textContent = text;
       }
       if (visual.classList.contains('logview')) {
-        const values = [3, view === 'zero' ? 0 : null, 1, 2];
-        const ready = values.every(value => value !== null);
-        visual.querySelector('#countB').textContent = 'B · ' + (values[1] ?? '—');
-        visual.querySelector('#signal').textContent = ready ? 'Ready' : 'Hold';
-        output.textContent = ready ?
-          'Tool B recorded zero defects. All four tools reported a measurement.' :
-          'Hold the report. Tool B has no record. Counting it as zero would hide a gap in coverage.';
+        const { runs, passed, detector, product, affected } = toolExamples[view];
+        const failures = runs - passed;
+        visual.querySelector('.fpsr-tool').textContent = button.textContent;
+        visual.querySelector('.fpsr-rate').textContent = (100 * passed / runs).toFixed(0) + '%';
+        visual.querySelector('.fpsr-count').textContent = passed + ' of ' + runs + ' passed';
+        const sensor = document.createElement('b');
+        const item = document.createElement('b');
+        sensor.textContent = 'Detector ' + detector;
+        item.textContent = 'Product ' + product;
+        output.replaceChildren(affected + ' of ' + failures + ' first-pass failures involved ',
+          sensor, ' during inspections of ', item, '.');
       }
       if (visual.classList.contains('scheduler')) {
         const start = Number(view);

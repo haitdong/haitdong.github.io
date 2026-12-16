@@ -15,8 +15,8 @@
 <meta property="og:image:alt" content="Hai Dong">
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="Inter-700Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="portfolio.css?v=profile">
-<script defer src="portfolio.js"></script>
+<link rel="stylesheet" href="portfolio.css?v=fpsr">
+<script defer src="portfolio.js?v=fpsr"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -102,40 +102,42 @@
 
     <div class="companion">
       <article class="case audit" id="inspection-analytics">
-        <div class="visual logview" data-choice="zero">
-          <div class="panel-head"><span class="mono">Inspection records</span><span class="type-label">Sample data</span></div>
-          <svg class="stream" viewBox="0 0 560 190" role="img" aria-label="Four inspection tools feed a data quality check before the monthly report.">
-            <defs>
-              <path id="joinA" d="M105 26h42c34 0 36 69 74 69h20"/>
-              <path id="joinB" d="M105 72h42c34 0 36 23 74 23h20"/>
-              <path id="joinC" d="M105 118h42c34 0 36-23 74-23h20"/>
-              <path id="joinD" d="M105 164h42c34 0 36-69 74-69h20"/>
-              <path id="out" d="M319 95h85"/>
-              <g id="source"><rect x="9" y="-17" width="96" height="34" rx="4" stroke="#565656" fill="#1b1b1b"/><path d="M21-7h13v14H21zM24-3h7m-7 3h7m-7 3h4" stroke="#aaa" fill="none"/></g>
-            </defs>
-            <g fill="none" stroke="#696969" stroke-width="1.4"><use href="#joinA" class="joinA"/><use href="#joinB" class="joinB"/><use href="#joinC" class="joinC"/><use href="#joinD" class="joinD"/><use href="#out" class="out"/></g>
-            <g fill="none" stroke="#fff" stroke-width="2.2" class="pulses"><use href="#joinA" class="joinA"/><use href="#joinB" class="joinB"/><use href="#joinC" class="joinC"/><use href="#joinD" class="joinD"/><use href="#out" class="out"/></g>
-            <g fill="currentColor" text-anchor="middle">
-              <g transform="translate(0 26)"><use href="#source"/><text x="68" y="6">A · 3</text></g>
-              <g transform="translate(0 72)" id="logb"><use href="#source"/><text x="68" y="6" id="countB">B · 0</text></g>
-              <g transform="translate(0 118)"><use href="#source"/><text x="68" y="6">C · 1</text></g>
-              <g transform="translate(0 164)"><use href="#source"/><text x="68" y="6">D · 2</text></g>
-              <circle cx="280" cy="95" r="39" fill="#252525" stroke="#777"/><circle cx="280" cy="95" r="32" stroke="#888" stroke-dasharray="1 4" fill="none"/>
-              <path id="tick" d="M265 94l11 11 19-21" fill="none" stroke="#fff" stroke-width="3.5"/>
-              <path class="warn" d="M280 79v21m0 5v5" stroke="#fff" stroke-width="4"/>
-              <text x="280" y="163">Coverage</text>
-              <rect x="404" y="44" width="147" height="102" rx="5" fill="#212121" stroke="#666"/>
-              <path d="M419 100h117" stroke="#555"/><text x="478" y="79" id="signal" font-weight="bold" font-size="22">Ready</text><text x="478" y="126" fill="#ccc">Report</text>
-            </g>
-          </svg>
-          <div class="panel-body"><div class="switch" role="group" aria-label="Sample defect count for tool B"><button type="button" data-view="zero" aria-pressed="true">Recorded zero</button><button type="button" data-view="missing" aria-pressed="false">Missing record</button></div>
-          <p class="outcome" aria-live="polite">Tool B recorded zero defects. All four tools reported a measurement.</p></div>
+        <div class="visual logview" data-choice="A">
+          <div class="panel-head"><span class="mono">First-pass success rate</span><span class="type-label">Sample data</span></div>
+          <div class="inspection-flow">
+            <div class="sources">
+              <div><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="2" y="3" width="18" height="16" rx="2"/><path d="M5 7l3 3-3 3m5 1h6"/></svg>Tool logs</div>
+              <div><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="4" y="2" width="14" height="18" rx="2"/><path d="M7 7h8m-8 4h8m-8 4h5"/></svg>Inspection logs</div>
+              <div><svg viewBox="0 0 22 22" aria-hidden="true"><ellipse cx="11" cy="5" rx="8" ry="3"/><path d="M3 5v12c0 4 16 4 16 0V5M3 11c0 4 16 4 16 0"/></svg>Intel database</div>
+            </div>
+            <svg class="merge" viewBox="0 0 100 120" preserveAspectRatio="none" fill="none" aria-hidden="true">
+              <defs><g id="join-sources"><path d="M0 20H15C46 20 34 60 64 60H100"/><path d="M0 60H100"/><path d="M0 100H15C46 100 34 60 64 60H100"/></g></defs>
+              <use href="#join-sources" stroke="#626262"/><use href="#join-sources" class="packets" stroke="#fff"/>
+            </svg>
+            <div class="fpsr-result" aria-live="polite" aria-atomic="true">
+              <span class="fpsr-tool">Tool A</span>
+              <strong class="fpsr-rate">94%</strong>
+              <span class="fpsr-count">47 of 50 passed</span>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="switch" role="group" aria-label="Select an inspection tool to see sample results">
+              <button type="button" data-view="A" aria-pressed="true">Tool A</button>
+              <button type="button" data-view="B" aria-pressed="false">Tool B</button>
+              <button type="button" data-view="C" aria-pressed="false">Tool C</button>
+              <button type="button" data-view="D" aria-pressed="false">Tool D</button>
+            </div>
+            <p class="outcome" aria-live="polite" aria-atomic="true">2 of 3 first-pass failures involved <b>Detector 2</b> during inspections of <b>Product X</b>.</p>
+          </div>
         </div>
         <div class="story"><p class="eyeline">Data engineering</p>
-          <h3>First-pass inspection analytics</h3>
-          <p>I built a pipeline to validate first-pass success rates for patterned photomasks. It distinguishes zero defects from missing measurements before engineers publish a monthly report.</p>
-          <p><b>All 968 unique cycle starts</b> across 186 logs and four tools matched the audited report. This verified that every start was accounted for, regardless of whether the mask passed.</p>
-          <details><summary>Pipeline and data checks</summary><div class="details-copy"><p>I automated collection with PowerShell, repaired a Python parser to handle encoding errors and NUL padding, and reconstructed inspection events from tool logs. I reconciled them with SQL records and checked the results against historical reports.</p><p>Engineers can investigate first-pass failures by reason, mask type and inspection sensitivity.</p></div></details>
+          <h3>First-pass success rate by tool</h3>
+          <p>I wrote a script that automatically collects equipment logs and inspection logs from each photomask inspection tool. It matches each inspection run to product records in Intel’s manufacturing database.</p>
+          <p>The script tracks each tool’s first-pass success rate (FPSR), the percentage of inspections that pass on the first run. When that rate drops, engineers can see which detector is causing the failures and which Intel product is affected.</p>
+          <details><summary>Data collection and validation</summary><div class="details-copy">
+            <p>I used PowerShell to collect the logs, Python to reconstruct inspection events and SQL to match them to manufacturing records. The parser handles encoding errors and NUL padding and distinguishes missing measurements from valid zeros.</p>
+            <p>I reconciled all 968 unique cycle starts across 186 logs from four tools with the audited monthly report. That check verified record completeness before I analyzed first-pass failures by detector and product.</p>
+          </div></details>
         </div>
       </article>
 
