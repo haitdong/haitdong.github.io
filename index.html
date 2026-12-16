@@ -109,12 +109,8 @@
       <div class="story">
         <p class="eyeline">Computer vision</p>
         <h3>Photomask defect screening</h3>
-        <p>I trained classifiers on features from a frozen DINOv2 vision transformer to flag a target defect for review. I expanded the dataset from 212 images in six classes to 590 in seven.</p>
-        <div class="stat-pair"><div><strong>91.1%</strong><span>Target recall · 41 of 45</span></div><div><strong>54.6%</strong><span>False-positive rate</span></div></div>
-        <p>The screener caught 41 of 45 target examples but also flagged over half the other images. That tradeoff makes the prototype better suited to prioritizing human review than to automatic classification.</p>
-        <details><summary>Model evaluation</summary><div class="details-copy"><p>My pipeline traces each crop to its source TIFF. During cross-validation, I kept every crop from the same TIFF in the same fold so related images could not appear in both training and validation.</p>
-        <div class="matrix" role="img" aria-label="Of 45 target examples, 41 were detected and four missed."><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><b>41 detected</b><span>4 missed</span></div></div>
-        <p>The 91.1% figure measures recall on one target class. The seven-class dataset and the targeted screening evaluation answer different questions.</p></div></details>
+        <p>I built a prototype that flags potential photomask defects for engineering review. I used a frozen DINOv2 vision transformer to extract features from inspection images and trained classifiers to recognize the target defect.</p>
+        <p>Each image crop links back to its source TIFF so engineers can examine the surrounding pattern before making the final classification.</p>
       </div>
     </article>
 
